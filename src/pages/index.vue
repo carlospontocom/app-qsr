@@ -10,22 +10,29 @@
           aria-label="Menu"
           @click="toggleLeftDrawer"
         />
-
-        <q-toolbar-title> AppQV </q-toolbar-title>
-
-
+        <q-toolbar-title>AppQV</q-toolbar-title>
       </q-toolbar>
     </q-header>
 
     <q-drawer v-model="leftDrawerOpen" bordered>
       <q-list>
-        <q-item-label header> Navegação </q-item-label>
+        <q-item-label header>Navegação</q-item-label>
 
+        <!-- Links principais -->
         <EssentialLink
           v-for="link in linksList"
           :key="link.label"
           v-bind="link"
         />
+
+        <!-- Submenu de Usuário -->
+        <q-expansion-item icon="person" label="Usuário" caption="Gerenciar">
+          <EssentialLink
+            v-for="sublink in usuarioLinks"
+            :key="sublink.label"
+            v-bind="sublink"
+          />
+        </q-expansion-item>
       </q-list>
     </q-drawer>
 
@@ -45,12 +52,21 @@ const linksList = [
     caption: 'Página inicial',
     icon: 'home',
     link: '/'
-  },
+  }
+]
+
+const usuarioLinks = [
   {
-    label: 'Usuário',
-    caption: 'Adicionar usuário',
+    label: 'Adicionar usuário',
+    caption: 'Novo cadastro',
     icon: 'person_add',
     link: '/NovoUsuario'
+  },
+  {
+    label: 'Gerenciar usuário',
+    caption: 'Lista e edição',
+    icon: 'manage_accounts',
+    link: '/GerenciarUsuario'
   }
 ]
 

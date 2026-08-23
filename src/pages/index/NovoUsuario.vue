@@ -26,25 +26,47 @@
         v-model="telefone"
         type="text"
       />
-      <q-btn color="primary" type="validarDadosCadastro">Cadastrar</q-btn>
+      <q-btn color="primary" type="submit">Cadastrar</q-btn>
     </q-form>
 
 </div>
 
-  </section class="container">
+  </section>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref } from 'vue';
+import {useQuasar } from 'quasar';
+import axios from 'axios';
+
 import TextoDinamico from '@/components/TextoDinamico.vue'
 import CampoTexto from '@/components/CampoTexto.vue'
+
+const usuarios=ref([])
 
 const nome = ref("")
 const email = ref("")
 const telefone = ref("")
 
-const validarDadosCadastro = () =>{
-  alert("Preenchidos com sucesso")
+
+const $q = useQuasar()
+
+const url_api = "https://6a8529b09c451dc67a6351f4.mockapi.io/contatos"
+
+const validarDadosCadastro = async () =>{
+
+await axios.post(url_api,{
+  nome:nome.value,
+  email:email.value,
+  telefone:telefone.value
+})
+
+  $q.notify({
+    type: 'positive',
+    message: 'Cadastrado com sucesso',
+    position:"top",
+    timeout:700
+  })
 }
 
  const validarNome = [
