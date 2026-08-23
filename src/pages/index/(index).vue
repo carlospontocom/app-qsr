@@ -1,21 +1,10 @@
 <template>
-  <q-page class="flex flex-center">
-    <div class="column items-center">
-      <img
-        alt="Quasar logo"
-        src="~@/assets/quasar-logo-vertical.svg"
-        style="width: 200px; height: 200px"
-      />
+  <q-page>
 
-      <q-btn
-        class="q-mt-md"
-        color="primary"
-        to="/second"
-        label="Go to Second Page"
-        no-caps
-      />
-    </div>
-  </q-page>
+
+      <h2> Bem-vindo!</h2>
+      <p> Página inicial do sistema feitaa incialmente no desktop, migrada para o github <strong>CODESPACE</strong></p>
+   </q-page>
 </template>
 
 <script setup>
